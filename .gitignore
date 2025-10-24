@@ -1,0 +1,52 @@
+*.log
+*.pid
+*.pid.lock
+*.seed
+*.tgz
+*.tar.gz
+*.zip
+.DS_Store
+.thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+
+node_modules/
+*/node_modules/
+
+.npm
+package-lock.json
+
+# =====================
+# CLIENT
+# =====================
+
+#Билды
+client/build/
+client/.env
+
+# =====================
+# SERVER (NestJS)
+# =====================
+
+# билжы
+server/dist/
+server/.env
+
+#Вся хуйня
+server/*.log
+server/logs/
+server/.nyc_output
+server/coverage/
+server/.eslintcache

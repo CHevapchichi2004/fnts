@@ -1,0 +1,165 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @unique @default(uuid())
+
+  username String
+  email    String @unique
+  password String
+
+  role RoleEnum @default(REGULAR)
+
+  isVerified Boolean @default(false)
+
+  cart   Cart?
+  orders Order[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("user")
+}
+
+model Product {
+  id String @unique @default(uuid())
+
+  name String @unique
+
+  order ProductOnOrder[]
+  cart  ProductOnCart[]
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  sizes ProductSize[]
+  sex   SexEnum       @default(MALE)
+  price Int
+
+  images String[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model Category {
+  id        String    @unique @default(uuid())
+  name      String    @unique
+  products  Product[]
+  sex       SexEnum   @default(MALE)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+}
+
+model ProductSize {
+  id        String   @id @default(uuid())
+  size      sizeEnum
+  quantity  Int      @default(0)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([productId, size])
+}
+
+enum sizeEnum {
+  S
+  M
+  L
+  XL
+}
+
+model Cart {
+  id String @unique @default(uuid())
+
+  product ProductOnCart[]
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String @unique
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model Order {
+  id String @unique @default(uuid())
+
+  products  ProductOnOrder[]
+  user      User?            @relation(fields: [userId], references: [id])
+  userId    String?
+  paymentId String?
+
+  status StatusEnum
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model ProductOnCart {
+  id String @unique @default(uuid())
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId String  @map("product_id")
+  cart      Cart    @relation(fields: [cartId], references: [id])
+  cartId    String  @map("cart_id")
+
+  size     sizeEnum
+  quantity Int
+  price    Int
+
+  assignedAt DateTime @default(now()) @map("assigned_at")
+}
+
+model ProductOnOrder {
+  id String @unique @default(uuid())
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId String  @map("product_id")
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String  @map("order_id")
+
+  size     sizeEnum
+  quantity Int
+  price    Int
+
+  assignedAt DateTime @default(now()) @map("assigned_at")
+}
+
+enum SexEnum {
+  MALE
+  FEMALE
+  UNI
+}
+
+enum CategoryEnum {
+  ZIPHOODIE
+  HODDIE
+  SCARF
+  PANTS
+}
+
+enum StatusEnum {
+  PAID
+  CANCELED
+  CREATED
+}
+
+enum RoleEnum {
+  ADMIN
+  REGULAR
+}
