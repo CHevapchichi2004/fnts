@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { PhotoStorageService } from 'src/photo-storage/photo.service';
@@ -16,6 +16,14 @@ export class ProductService {
     let categoryCandidate = await this.categoryService.findById(category)
 
     if (!categoryCandidate) throw new NotFoundException('Category dont exist.')
+
+    let nameCandidate = await this.prisma.product.findFirst({
+      where: {
+        name
+      }
+    })
+
+    if (nameCandidate) throw new ConflictException('Product with this name is exist.')
 
     let product = await this.prisma.product.create({
       data: {
