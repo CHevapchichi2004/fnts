@@ -7,7 +7,7 @@ import { HomePage } from '../pages/home/ui/HomePage';
 import { CatalogPage } from '../pages/catalog/CatalogPage';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '../shared/api/client/query-client';
-import ProductPage from '../pages/product/ui/ProductPage';
+import { ProductPage } from '../pages/product/ui/ProductPage';
 
 function App() {
   return (

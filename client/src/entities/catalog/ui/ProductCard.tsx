@@ -1,8 +1,8 @@
 import { FC } from "react"
 import { Link } from "react-router"
-import { IProduct } from "../../../shared/models/types/product"
+import { ICartProduct } from "../../catalog/model/type/CartProduct"
 
-export const ProductCard: FC<{ product: IProduct }> = ({ product }) => {
+export const ProductCard: FC<{ product: ICartProduct }> = ({ product }) => {
     return (
         <Link to={`../product/${product.id}`}>
             <div key={product.id} className="product-card">

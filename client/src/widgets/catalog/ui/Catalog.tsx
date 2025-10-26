@@ -8,7 +8,6 @@ export const CatalogWidget = () => {
 
   const { category, setCategory, categories, gender, setGender, categoriesInfo, productsInfo, products, } = useCatalog()
 
-
   if (categoriesInfo.isPending || !category) return (
     <section className="catalog" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '370px' }}>
       <div>Загрузка...</div><p />

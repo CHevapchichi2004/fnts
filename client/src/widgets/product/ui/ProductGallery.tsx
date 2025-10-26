@@ -10,7 +10,7 @@ export const ProductGallery: FC<IProductGallery> = ({ images, name }) => {
     return (
         <div className="product-gallery">
             <div className="main-image">
-                <img src={images[selectedImage]} alt={name} />
+                <img src={'http://' + images[selectedImage]} alt={name} />
                 <button className="gallery-arrow gallery-arrow-left">
                     <img src="/images/svg/weui_arrow-outlined.svg" alt="Предыдущее" />
                 </button>
@@ -25,7 +25,7 @@ export const ProductGallery: FC<IProductGallery> = ({ images, name }) => {
                         className={`thumbnail ${selectedImage === index ? 'active' : ''}`}
                         onClick={() => setSelectedImage(index)}
                     >
-                        <img src={image} alt={`Вариант ${index + 1}`} />
+                        <img src={'http://' + image} alt={`Вариант ${index + 1}`} />
                     </button>
                 ))}
             </div>
