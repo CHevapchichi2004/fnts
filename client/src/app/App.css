@@ -1142,6 +1142,10 @@ body.cart-page-active .header {
   color: #000;
 }
 
+.add-to-cart-btn:disabled {
+  background-color: #62e7bb;
+}
+
 .size-selection {
   margin-bottom: 30px;
 }

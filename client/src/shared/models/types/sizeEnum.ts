@@ -1,6 +1,6 @@
 export enum SizeEnum {
-    S,
-    M,
-    L,
-    XL
+    S = 'S',
+    M = 'M',
+    L = 'L',
+    XL = 'XL'
 }
