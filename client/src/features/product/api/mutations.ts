@@ -7,8 +7,8 @@ export const useAddToCartMutation = () => {
     return useMutation({
         mutationKey: ['product', 'cart'],
         mutationFn: ({ id, size }: { id: string, size: SizeEnum }) => productApi.addProductToCart(id, size),
-        onSuccess: (_, vars) => {
-            queryClient.invalidateQueries({ queryKey: ['cart', vars.id, vars.size] })
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['cart'] })
         }
     })
 }

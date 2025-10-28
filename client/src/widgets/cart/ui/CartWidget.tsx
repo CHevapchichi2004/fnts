@@ -1,5 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CartEntity } from "../../../entities/cart/ui/CartEntity";
+import { useCart } from "../../../shared/api/querry/query";
+import { useCartItem } from "../../../features/cart/model/hook/useCartItem";
+import { useCartClean } from "../../../features/cart/api/mutations";
+// import Reactangle1 from '../../../shared/assets/images/'
 
 interface CartItem {
     id: number;
@@ -12,40 +16,25 @@ interface CartItem {
 
 export const CartWidget = () => {
 
-    const [cartItems, setCartItems] = useState<CartItem[]>([
-        {
-            id: 1,
-            name: "LOREM IPSUM DOLOR SIT AMET, CONSECTETUR",
-            image: "/images/Rectangle 5-1.png",
-            size: "S",
-            quantity: 1,
-            price: 10000
-        },
-        {
-            id: 2,
-            name: "LOREM IPSUM DOLOR SIT AMET, CONSECTETUR",
-            image: "/images/Rectangle 5-1.png",
-            size: "S",
-            quantity: 1,
-            price: 10000
-        }
-    ]);
+    const methods = useCartItem()
+    const cleanCart = useCartClean()
 
+    // useEffect(() => console.log(error), [error])
+    const { data, isPending, isError } = useCart()
 
-
-
-
+    if (isPending) return <div>Загрузка</div>
+    if (isError) return <div>Ошибка</div>
 
     return (
         <>
             <div className="cart-content">
-                {cartItems.map((item) => (
-                    <CartEntity item={item} />
+                {data.items.map((item: any) => (
+                    <CartEntity item={item} decrease={methods.decrease} increase={methods.increase} remove={methods.remove} />
                 ))}
             </div>
 
             <div className="cart-footer">
-                <button className="clear-cart-btn">
+                <button className="clear-cart-btn" onClick={() => cleanCart.mutate()}>
                     ОЧИСТИТЬ КОРЗИНУ
                 </button>
                 <button className="place-order-btn">

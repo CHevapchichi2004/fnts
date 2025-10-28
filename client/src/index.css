@@ -12,3 +12,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.my-custom-error-toast {
+  background-color: #252529;
+  border-radius: 12px;
+  color: white;
+  font-weight: 500;
+  /* box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3); */
+}

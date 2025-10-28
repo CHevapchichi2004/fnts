@@ -19,6 +19,6 @@ export const useProductsPaginated = (categoryId: string | null, page: number, li
         initialPageParam: 1,
         getNextPageParam: (lastPage) => lastPage.meta.hasNext ? lastPage.meta.page + 1 : null,
         enabled: !!categoryId,
-        placeholderData: keepPreviousData
+        // placeholderData: keepPreviousData
     })
 }

@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { Link } from "react-router";
 import { CartWidget } from "../../../widgets/cart/ui/CartWidget";
 
