@@ -31,8 +31,10 @@ export default function buildWebpack(env: envVars) {
         output: {
             filename: 'bundle.[contenthash].js',
             path: path.resolve(__dirname, 'build'),
+            publicPath: '/',
             clean: true
         },
+
         plugins: isDev ? [
             new HtmlWebpackPlugin({
                 template: path.resolve(__dirname, 'public', 'index.html')
@@ -92,11 +94,13 @@ export default function buildWebpack(env: envVars) {
         resolve: {
             extensions: ['.tsx', '.ts', '.js']
         },
+        // devtool: isDev ? 'eval-source-map' : 'source-map',
         devServer: isDev ? {
             historyApiFallback: true,
             port: env.port ?? 7777,
             open: true,
             hot: true,
+
 
         } : undefined,
 

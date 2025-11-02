@@ -8,6 +8,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
 import express from 'express';
 import { sizeEnum } from 'generated/prisma';
+import { GlobalExceptionFilter } from './filters/ecxeptionFitler';
 
 declare module 'express-session' {
   interface SessionData {
@@ -18,7 +19,7 @@ declare module 'express-session' {
       id: string;
       username: string;
     };
-    // Добавьте другие поля по необходимости
+
   }
 }
 
@@ -26,7 +27,7 @@ declare module 'express-session' {
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  let redisClient = createClient({ url: 'redis://127.0.0.1:6379' })
+  let redisClient = createClient({ url: 'redis://redis:6379' })
 
   redisClient.on('error', (err) => console.log('Redis Client Error', err));
   redisClient.on('connect', () => console.log('Redis Client Connected'));
@@ -74,7 +75,7 @@ async function bootstrap() {
     }
   });
   app.enableCors({
-    origin: 'http://localhost:3001', // ваш фронтенд URL
+    origin: 'http://localhost:7777', // ваш фронтенд URL
     credentials: true, // важно!
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
@@ -103,6 +104,8 @@ async function bootstrap() {
     whitelist: true,
     transform: true,
   }));
+
+  app.useGlobalFilters(new GlobalExceptionFilter())
 
 
   await app.listen(process.env.PORT ?? 3000);

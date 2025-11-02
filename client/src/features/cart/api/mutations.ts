@@ -15,7 +15,7 @@ export const useDeleteItemFromCart = () => {
             queryClient.invalidateQueries({ queryKey: ['cart'] })
         },
         onError: (e) => {
-            useToastik.showError(e.message)
+            useToastik.showError(e.name)
         }
     })
 }
@@ -43,7 +43,8 @@ export const useDecreaseItemInCart = () => {
             queryClient.invalidateQueries({ queryKey: ['cart'] })
         },
         onError: (e) => {
-            useToastik.showError(e.message)
+            console.log(e)
+            useToastik.showError(e.name)
         }
     })
 }
@@ -56,7 +57,7 @@ export const useCartClean = () => {
             queryClient.invalidateQueries({ queryKey: ['cart'] })
         },
         onError: (e) => {
-            useToastik.showError(e.message)
+            useToastik.showError(e.name)
         }
     })
 }

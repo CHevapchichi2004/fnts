@@ -27,6 +27,7 @@
   },
   "include": [
     "src",
-    "webpack.config.ts"
+    "webpack.config.ts",
+    "src/index.tsx"
   ]
 }

@@ -8,7 +8,6 @@ export const CategoryList: FC<{ products: ICartProduct[], productsInfo: { isPend
     if (products.length === 0) return <div style={{ height: '250px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Продуктов данной категории пока что не существует!</div>
     return (
 
-
         <div className="products-container">
             <div className="products-grid">
                 {products.map((data) => (

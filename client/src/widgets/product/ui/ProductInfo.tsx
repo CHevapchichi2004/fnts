@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from "react";
 import { SizeEnum } from "../../../shared/models/types/sizeEnum";
-import { IProduct } from "../../../entities/product/model/types/product";
+import { IProduct } from "../../../shared/models/types/product";
 import { useAddToCartMutation } from "../../../features/product/api/mutations";
 import { useIsProductInCart } from '../../../features/product/model/checkProductInCart'
 
@@ -11,6 +11,7 @@ export const ProductInfo: FC<{ product: IProduct }> = ({ product }) => {
     }, [product.id]);
     const isProductInCart = useIsProductInCart(product.id, selectedSize)
     const addToCart = useAddToCartMutation()
+    console.log(product)
     return (
         <div className="product-info">
             <h2 className="product-name">{product.name}</h2>
@@ -39,7 +40,7 @@ export const ProductInfo: FC<{ product: IProduct }> = ({ product }) => {
             </div>
 
             <div className="product-description">
-                {/* <p>{product.description}</p> */}
+                <p>{product.description}</p>
             </div>
         </div>
     )

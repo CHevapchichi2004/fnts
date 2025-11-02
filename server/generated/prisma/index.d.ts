@@ -2898,6 +2898,7 @@ export namespace Prisma {
     categoryId: string | null
     sex: $Enums.SexEnum | null
     price: number | null
+    description: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2908,6 +2909,7 @@ export namespace Prisma {
     categoryId: string | null
     sex: $Enums.SexEnum | null
     price: number | null
+    description: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2918,6 +2920,7 @@ export namespace Prisma {
     categoryId: number
     sex: number
     price: number
+    description: number
     images: number
     createdAt: number
     updatedAt: number
@@ -2939,6 +2942,7 @@ export namespace Prisma {
     categoryId?: true
     sex?: true
     price?: true
+    description?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2949,6 +2953,7 @@ export namespace Prisma {
     categoryId?: true
     sex?: true
     price?: true
+    description?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2959,6 +2964,7 @@ export namespace Prisma {
     categoryId?: true
     sex?: true
     price?: true
+    description?: true
     images?: true
     createdAt?: true
     updatedAt?: true
@@ -3057,6 +3063,7 @@ export namespace Prisma {
     categoryId: string
     sex: $Enums.SexEnum
     price: number
+    description: string
     images: string[]
     createdAt: Date
     updatedAt: Date
@@ -3087,6 +3094,7 @@ export namespace Prisma {
     categoryId?: boolean
     sex?: boolean
     price?: boolean
+    description?: boolean
     images?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3103,6 +3111,7 @@ export namespace Prisma {
     categoryId?: boolean
     sex?: boolean
     price?: boolean
+    description?: boolean
     images?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3115,6 +3124,7 @@ export namespace Prisma {
     categoryId?: boolean
     sex?: boolean
     price?: boolean
+    description?: boolean
     images?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3127,12 +3137,13 @@ export namespace Prisma {
     categoryId?: boolean
     sex?: boolean
     price?: boolean
+    description?: boolean
     images?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "categoryId" | "sex" | "price" | "images" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "categoryId" | "sex" | "price" | "description" | "images" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | Product$orderArgs<ExtArgs>
     cart?: boolean | Product$cartArgs<ExtArgs>
@@ -3161,6 +3172,7 @@ export namespace Prisma {
       categoryId: string
       sex: $Enums.SexEnum
       price: number
+      description: string
       images: string[]
       createdAt: Date
       updatedAt: Date
@@ -3596,6 +3608,7 @@ export namespace Prisma {
     readonly categoryId: FieldRef<"Product", 'String'>
     readonly sex: FieldRef<"Product", 'SexEnum'>
     readonly price: FieldRef<"Product", 'Int'>
+    readonly description: FieldRef<"Product", 'String'>
     readonly images: FieldRef<"Product", 'String[]'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
     readonly updatedAt: FieldRef<"Product", 'DateTime'>
@@ -10749,6 +10762,7 @@ export namespace Prisma {
     categoryId: 'categoryId',
     sex: 'sex',
     price: 'price',
+    description: 'description',
     images: 'images',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -11061,6 +11075,7 @@ export namespace Prisma {
     categoryId?: StringFilter<"Product"> | string
     sex?: EnumSexEnumFilter<"Product"> | $Enums.SexEnum
     price?: IntFilter<"Product"> | number
+    description?: StringFilter<"Product"> | string
     images?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
@@ -11076,6 +11091,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     sex?: SortOrder
     price?: SortOrder
+    description?: SortOrder
     images?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -11094,6 +11110,7 @@ export namespace Prisma {
     categoryId?: StringFilter<"Product"> | string
     sex?: EnumSexEnumFilter<"Product"> | $Enums.SexEnum
     price?: IntFilter<"Product"> | number
+    description?: StringFilter<"Product"> | string
     images?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
@@ -11109,6 +11126,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     sex?: SortOrder
     price?: SortOrder
+    description?: SortOrder
     images?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -11128,6 +11146,7 @@ export namespace Prisma {
     categoryId?: StringWithAggregatesFilter<"Product"> | string
     sex?: EnumSexEnumWithAggregatesFilter<"Product"> | $Enums.SexEnum
     price?: IntWithAggregatesFilter<"Product"> | number
+    description?: StringWithAggregatesFilter<"Product"> | string
     images?: StringNullableListFilter<"Product">
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -11597,6 +11616,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -11612,6 +11632,7 @@ export namespace Prisma {
     categoryId: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -11625,6 +11646,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -11640,6 +11662,7 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -11654,6 +11677,7 @@ export namespace Prisma {
     categoryId: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -11664,6 +11688,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -11675,6 +11700,7 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12259,6 +12285,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     sex?: SortOrder
     price?: SortOrder
+    description?: SortOrder
     images?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -12274,6 +12301,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     sex?: SortOrder
     price?: SortOrder
+    description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -12284,6 +12312,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     sex?: SortOrder
     price?: SortOrder
+    description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -13644,6 +13673,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -13657,6 +13687,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -13700,6 +13731,7 @@ export namespace Prisma {
     categoryId?: StringFilter<"Product"> | string
     sex?: EnumSexEnumFilter<"Product"> | $Enums.SexEnum
     price?: IntFilter<"Product"> | number
+    description?: StringFilter<"Product"> | string
     images?: StringNullableListFilter<"Product">
     createdAt?: DateTimeFilter<"Product"> | Date | string
     updatedAt?: DateTimeFilter<"Product"> | Date | string
@@ -13710,6 +13742,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -13724,6 +13757,7 @@ export namespace Prisma {
     categoryId: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -13752,6 +13786,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13766,6 +13801,7 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13994,6 +14030,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14008,6 +14045,7 @@ export namespace Prisma {
     categoryId: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14055,6 +14093,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14069,6 +14108,7 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14106,6 +14146,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14120,6 +14161,7 @@ export namespace Prisma {
     categoryId: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14171,6 +14213,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14185,6 +14228,7 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14364,6 +14408,7 @@ export namespace Prisma {
     name: string
     sex?: $Enums.SexEnum
     price: number
+    description: string
     images?: ProductCreateimagesInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -14374,6 +14419,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14387,6 +14433,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14400,6 +14447,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     sex?: EnumSexEnumFieldUpdateOperationsInput | $Enums.SexEnum
     price?: IntFieldUpdateOperationsInput | number
+    description?: StringFieldUpdateOperationsInput | string
     images?: ProductUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

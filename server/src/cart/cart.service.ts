@@ -13,7 +13,7 @@ export interface CartItem {
     price: number;
     quantity: number;
     size: sizeEnum;
-    product?: any; // или более конкретный тип
+    product?: any;
 }
 
 export interface CartResponse {
@@ -29,7 +29,7 @@ export class CartService {
     private async getCartAuth(userId: string) {
         const user = await this.userService.getById(userId)
         if (!user) {
-            throw new UnauthorizedException('Bad session data. Try again later.')
+            throw new UnauthorizedException('Ошибка авторизации. Попробуйте позже!')
         }
         const cart = await this.prisma.cart.findUnique({
             where: {
@@ -111,13 +111,13 @@ export class CartService {
         });
 
         if (!product) {
-            throw new NotFoundException('Product with this id doesnt exists');
+            throw new NotFoundException('Продукта с таким идентификатором не существует.');
         }
 
         const isSizeExists = product.sizes.find(v => v.size === size)
 
         if (!isSizeExists) {
-            throw new NotFoundException(`Sorry, size ${size} quantity is not available for this product.`)
+            throw new NotFoundException(`Извините, размер ${size} закончился.`)
         }
 
         console.log('ya tut')
@@ -134,7 +134,7 @@ export class CartService {
     private async addItemAuthorized(product: Prisma.ProductGetPayload<{ include: { sizes: true } }>, size: sizeEnum, userId: string) {
         const user = await this.userService.getById(userId)
         if (!user || !user.cart?.id) {
-            throw new UnauthorizedException('Bad session data. Try again later.')
+            throw new UnauthorizedException('Ошибка авторизации. Попробуйте позже.')
         }
 
         const cartItem = await this.prisma.productOnCart.findFirst({
@@ -149,7 +149,7 @@ export class CartService {
         const storeProductSize = product.sizes.find(v => v.size === size)
         const storeProductQuantity = storeProductSize ? storeProductSize.quantity : 0
         if (storeProductQuantity <= currentQuantityInCart) {
-            throw new BadRequestException(`Not enough stock for size ${size}. Available: ${storeProductQuantity}`);
+            throw new BadRequestException(`Не так много! Доступно ${storeProductQuantity}.`);
         }
 
         if (cartItem) {
@@ -200,7 +200,7 @@ export class CartService {
             // Проверяем количество на складе
             const productSize = product?.sizes.find(s => s.size === size);
             if (productSize && productSize.quantity <= existingItem.quantity) {
-                throw new BadRequestException(`Not enough stock for size ${size}. Available: ${productSize.quantity}`);
+                throw new BadRequestException(`Не так много! Доступно: ${productSize.quantity}`);
             }
 
             existingItem.quantity += 1;
@@ -229,7 +229,7 @@ export class CartService {
         });
 
         if (!product) {
-            throw new NotFoundException('Product with this id doesnt exists');
+            throw new NotFoundException('Продукта с таким идентификатором не найдено!');
         }
 
         if (!!req.session.user) {
@@ -243,7 +243,7 @@ export class CartService {
     private async remvoeItemAuth(req: Request, prodId: string, size: sizeEnum) {
         const user = await this.userService.getById(req.session.user?.id as string)
         if (!user || !user.cart?.id) {
-            throw new UnauthorizedException('Bad session data. Try again later.')
+            throw new UnauthorizedException('Проблема авторизации. Попробйте позже!')
         }
 
         const productInCart = await this.prisma.productOnCart.findFirst({
@@ -255,7 +255,7 @@ export class CartService {
         })
 
         if (!productInCart) {
-            throw new NotFoundException('There is no this product in cart.')
+            throw new NotFoundException('Такого продукта нет в корзине.')
         }
 
         if (productInCart.quantity <= 1) {
@@ -288,7 +288,7 @@ export class CartService {
         );
 
         if (!existingItem) {
-            throw new NotFoundException('There is no this product in your cart.')
+            throw new NotFoundException("Такого продукта нет в корзине.")
         }
 
         if (existingItem.quantity > 1) {
@@ -315,13 +315,13 @@ export class CartService {
         });
 
         if (!product) {
-            throw new NotFoundException('Product with this id doesnt exists');
+            throw new NotFoundException('Продукта с таким идентификатором не найдено.');
         }
         // -------------------------------------------------------------------------------------
         if (!!req.session.user) {
             const user = await this.userService.getById(req.session.user?.id as string)
             if (!user || !user.cart?.id) {
-                throw new UnauthorizedException('Bad session data. Try again later.')
+                throw new UnauthorizedException('Ошибка авторизации. Попробуйте позже!')
             }
 
             const productInCart = await this.prisma.productOnCart.findFirst({
@@ -333,7 +333,7 @@ export class CartService {
             })
 
             if (!productInCart) {
-                throw new NotFoundException('There is no this product in cart.')
+                throw new NotFoundException('Такого продукта нет в корзине.')
             }
 
 
@@ -355,7 +355,7 @@ export class CartService {
             );
 
             if (!existingItem) {
-                throw new NotFoundException('There is no this product in your cart.')
+                throw new NotFoundException('Такого продукта нет в корзине.')
             }
 
 
@@ -392,7 +392,7 @@ export class CartService {
 
     async mergeCart(req: Request, userId: string) {
         if (req.session.user?.id) {
-            throw new ConflictException('Authorization conflict. Try login.')
+            throw new ConflictException('Проблемы с авторизацией. Попробуйте войти.')
         }
 
         const cart = req.session.cart?.products
@@ -408,7 +408,7 @@ export class CartService {
         })
 
         if (!emptyUserCart) {
-            throw new BadRequestException('User cart not found. Cannot merge cart.')
+            throw new BadRequestException('Корзина пользователя не найдена.')
         }
 
         const newCart = cart.map(v => ({
@@ -457,5 +457,14 @@ export class CartService {
                 }
             });
         });
+    }
+
+    async cleanCart(req: Request) {
+        const cart = await this.getCart(req)
+        try {
+            cart.items.forEach((item) => this.deleteItem(req, item.id, item.size))
+        } catch (error) {
+            throw error
+        }
     }
 }

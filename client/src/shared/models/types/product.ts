@@ -1,5 +1,5 @@
-import { GenderEnum } from "../../../../features/catalog/models/types/gender.enum";
-import { SizeEnum } from "../../../../shared/models/types/sizeEnum";
+import { GenderEnum } from "../../../features/catalog/models/types/gender.enum";
+import { SizeEnum } from "./sizeEnum";
 
 export interface IProductSize {
     id: string;
@@ -21,4 +21,5 @@ export interface IProduct {
     categoryId: string;
     createdAt: string;
     updatedAt: string;
+    description: string;
 }

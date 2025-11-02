@@ -1,19 +1,12 @@
 import { FC } from "react"
-import { IProduct } from "../../product/model/types/product"
+import { IProduct } from "../../../shared/models/types/product"
 import { UseMutationResult } from "@tanstack/react-query";
 import { AxiosResponse } from "axios";
 import { SizeEnum } from "../../../shared/models/types/sizeEnum";
+import { CartItem } from "../../../shared/models/types/cart";
 
 interface IProps {
-    item: {
-        id: string,
-        name: string,
-        size: SizeEnum,
-        quantity: number,
-        price: number,
-        image: string,
-        product: IProduct
-    },
+    item: CartItem,
     increase: UseMutationResult<AxiosResponse<any, any, {}>, Error, {
         id: string;
         size: SizeEnum;

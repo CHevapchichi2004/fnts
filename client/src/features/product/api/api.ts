@@ -1,5 +1,5 @@
 import { axiosInstance } from "../../../shared/api/client/axios-client";
-import { IProduct } from "../../../entities/product/model/types/product";
+import { IProduct } from "../../../shared/models/types/product";
 import { SizeEnum } from "../../../shared/models/types/sizeEnum";
 
 export const productApi = {

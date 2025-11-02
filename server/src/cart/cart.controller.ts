@@ -9,6 +9,8 @@ import {
   ParseUUIDPipe,
   Delete,
   Query,
+  Patch,
+  Put,
 } from '@nestjs/common';
 import { CartService } from './cart.service';
 import { sizeEnum } from 'generated/prisma';
@@ -56,15 +58,20 @@ export class CartController {
     return this.cartService.removeItem(req, itemId, size)
   }
 
+  @Put('clean')
+  async clenCart(@Req() req: Request) {
+    return this.cartService.cleanCart(req)
+  }
+
+
 
   @Delete('delete/:itemId/item')
   async deleteItem(
     @Param('itemId', ParseUUIDPipe) itemId: string,
-    @Query('size') size: sizeEnum,
+    @Body() { size }: AddOrRemoveToCatdDto,
     @Req() req: Request
   ) {
 
-    console.log(size)
     return this.cartService.deleteItem(req, itemId, size)
   }
 

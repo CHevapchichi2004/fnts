@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { StatusEnum } from 'generated/prisma';
 import IPCIDR from 'ip-cidr';
 import { ConfirmationEnum, CurrencyEnum, PaymentCreateRequest, PaymentMethodsEnum, YookassaService } from 'nestjs-yookassa';
+import { OrderService } from 'src/order/order.service';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 
@@ -21,7 +22,7 @@ export class PaymentService {
             // payment_method_data: {
             //     type: PaymentMethodsEnum.bank_card
             // },
-            capture: true,
+            capture: false,
             confirmation: {
                 type: ConfirmationEnum.redirect,
                 return_url: 'https://rt.pornhub.org/'
@@ -34,47 +35,6 @@ export class PaymentService {
         const newPayment = await this.yookassa.createPayment(paymentData);
 
         return newPayment
-    }
-
-    async handleWebhook(data: any) {
-        const { event, object: payment } = data;
-
-        switch (payment.status) {
-            case 'succeeded':
-                await this.handleSucceededPayment(payment);
-                break;
-            case 'canceled':
-                await this.handleCanceledPayment(payment);
-                break;
-            default:
-                console.log(`Unhandled status: ${payment.status}`);
-        }
-    }
-
-    async handleSucceededPayment(payment: any) {
-        if (payment.metadata?.order_id) {
-            await this.prisma.order.update({
-                where: {
-                    id: payment.metadata.order_id,
-                },
-                data: {
-                    status: StatusEnum.PAID
-                }
-            })
-        }
-    }
-
-    async handleCanceledPayment(payment: any) {
-        if (payment.metadata?.order_id) {
-            await this.prisma.order.update({
-                where: {
-                    id: payment.metadata.order_id,
-                },
-                data: {
-                    status: StatusEnum.CANCELED
-                }
-            })
-        }
     }
 
     isValidYookassaIP(ip: string): boolean {

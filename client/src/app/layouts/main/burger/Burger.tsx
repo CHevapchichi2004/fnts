@@ -23,7 +23,11 @@ const Burger: FC<IBurgerProps> = ({ show, setShow }) => {
                     }}
                 />
                 <div className='burger-container'>
-                    <nav className="burger-nav">
+                    <nav className="burger-nav" onClick={(e) => {
+                        if (e.target !== e.currentTarget) {
+                            setShow(false)
+                        }
+                    }}>
                         <ul>
                             <li>
                                 <Link to="/">о нас</Link>

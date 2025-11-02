@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { CartService } from 'src/cart/cart.service';
@@ -31,9 +31,11 @@ export class OrderService {
   async create(req: Request) {
     const cart = await this.cartService.getCart(req)
     if (cart.items.length < 1) {
-      throw new BadRequestException('Nothing to order! Your cart is empty.')
+      throw new BadRequestException('Ваша корзина пуста!')
     }
     await this.validateProductsAvailability(cart.items);
+
+    await this.reserveProductStock(cart.items);
 
     const createdOrder = await this.prisma.order.create({
       data: {
@@ -53,29 +55,33 @@ export class OrderService {
       }
     })
 
-    await this.updateProductStock(cart.items);
+    try {
 
-    if (!req.session.user) {
-      req.session.cart = { products: [] }
-    } else {
-      this.clearUserCart(req.session.user.id)
-    }
+      const payment = await this.payment.createPayment(cart.total, createdOrder.id)
+      const order = await this.prisma.order.update({
+        where: {
+          id: createdOrder.id,
+        },
+        data: {
+          paymentId: payment.id
+        }
+      })
 
-    const payment = await this.payment.createPayment(cart.total, createdOrder.id)
-    const order = await this.prisma.order.update({
-      where: {
-        id: createdOrder.id,
-      },
-      data: {
-        paymentId: payment.id
+      if (!req.session.user) {
+        req.session.cart = { products: [] }
+      } else {
+        this.clearUserCart(req.session.user.id)
       }
-    })
 
 
-    return {
-      order,
-      payment
-    };
+      return {
+        order,
+        payment
+      };
+    } catch (error) {
+      this.returnReservedProducts(createdOrder.id)
+      throw error
+    }
 
   }
 
@@ -83,8 +89,27 @@ export class OrderService {
 
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} order`;
+  async findOne(id: string) {
+    const candidate = await this.prisma.order.findUnique({
+      where: {
+        id
+      },
+      include: {
+        products: {
+          include: {
+            product: {
+              include: {
+                sizes: true
+              }
+            }
+          }
+        }
+      }
+    })
+
+    if (!candidate) throw new NotFoundException('Товара с таким индетификатором не существует!')
+
+    return candidate
   }
 
   update(id: number, updateOrderDto: UpdateOrderDto) {
@@ -121,7 +146,7 @@ export class OrderService {
     }
   }
 
-  private async updateProductStock(cartProducts: CartProduct[]) {
+  private async reserveProductStock(cartProducts: CartProduct[]) {
     for (const cartProduct of cartProducts) {
       await this.prisma.productSize.updateMany({
         where: {
@@ -134,6 +159,44 @@ export class OrderService {
           },
         },
       });
+    }
+  }
+
+  async returnReservedProducts(orderId: string) {
+    const order = await this.findOne(orderId);
+    for (const item of order.products) {
+      const candidate = await this.prisma.productSize.findUnique({
+        where: {
+          productId_size: {
+            productId: item.productId,
+            size: item.size,
+          }
+        }
+      });
+
+      if (!candidate) {
+        await this.prisma.productSize.create({
+          data: {
+            size: item.size,
+            quantity: item.quantity,
+            productId: item.productId,
+          },
+        });
+      } else {
+        await this.prisma.productSize.update({
+          where: {
+            productId_size: {
+              productId: item.productId,
+              size: item.size,
+            }
+          },
+          data: {
+            quantity: {
+              increment: item.quantity
+            }
+          }
+        });
+      }
     }
   }
 

@@ -30,15 +30,14 @@ export class SizeService {
       }
     })
 
-    if (!product) throw new NotFoundException('Product with same id dont exist.')
+    if (!product) throw new NotFoundException('Продукта с таким названием не существует.')
 
     return await this.prisma.$transaction(async (prisma) => {
-      // Удаляем все текущие размеры продукта
+
       await prisma.productSize.deleteMany({
         where: { productId }
       });
 
-      // Создаем новые размеры
       if (dto.sizes.length > 0) {
         await prisma.productSize.createMany({
           data: dto.sizes.map(size => ({
@@ -49,7 +48,6 @@ export class SizeService {
         });
       }
 
-      // Возвращаем обновленные размеры
       return await prisma.productSize.findMany({
         where: { productId },
         orderBy: { size: 'asc' }
