@@ -15,10 +15,12 @@ export const MainLayout: FC<{ children: ReactNode }> = ({ children }) => {
     return (
         <>
             <Header show={show} setShow={setShow} />
-            <ToastContainer />
-            <Burger show={show} setShow={setShow} />
-            {children}
-            <Footer />
+            <main className='main'>
+                <ToastContainer />
+                <Burger show={show} setShow={setShow} />
+                {children}
+                <Footer />
+            </main>
         </>
     )
 }

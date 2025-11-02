@@ -1,48 +1,27 @@
-import { useEffect, useState } from "react";
 import { CartEntity } from "../../../entities/cart/ui/CartEntity";
 import { useCart } from "../../../shared/api/querry/query";
 import { useCartItem } from "../../../features/cart/model/hook/useCartItem";
-import { useCartClean } from "../../../features/cart/api/mutations";
-import { createOrderMutation } from "../../../features/order/api/mutations";
-// import Reactangle1 from '../../../shared/assets/images/'
-
-interface CartItem {
-    id: number;
-    name: string;
-    image: string;
-    size: 'S' | 'M' | 'L' | 'XL';
-    quantity: number;
-    price: number;
-}
+import { CartActions } from "../../../features/cart/ui/CartActions";
+import { createOrderMutation } from "../../../features/cart/api/mutations";
 
 export const CartWidget = () => {
 
     const methods = useCartItem()
-    const cleanCart = useCartClean()
     const createOrder = createOrderMutation()
-    useEffect(() => console.log(createOrder.data), [createOrder.data])
     const { data, isPending, isError } = useCart()
 
-    if (isPending) return <div>Загрузка</div>
-    if (isError) return <div>Ошибка</div>
-
+    if (isPending) return (<><div className="cart-content"><div className="empty">Загрузка...</div></div><CartActions isDisabled={true} createOrder={createOrder.mutate} /></>)
+    if (isError) return (<><div className="cart-content"><div className="empty">Ошибка: Не удалось получить корзину. Попробуйте позже!</div></div><CartActions isDisabled={true} createOrder={createOrder.mutate} /></>)
 
     return (
         <>
             <div className="cart-content">
-                {data.items.map((item) => (
+                {data.items.length !== 0 ? data.items.map((item) => (
                     <CartEntity item={item} decrease={methods.decrease} increase={methods.increase} remove={methods.remove} />
-                ))}
+                )) : <div className="empty">Ваша корзина пуста </div>}
             </div>
 
-            <div className="cart-footer">
-                <button className="clear-cart-btn" onClick={() => cleanCart.mutate()}>
-                    ОЧИСТИТЬ КОРЗИНУ
-                </button>
-                <button className="place-order-btn" onClick={() => createOrder.mutate()}>
-                    ОФОРМИТЬ ЗАКАЗ
-                </button>
-            </div>
+            <CartActions isDisabled={!(data.items.length !== 0) || isPending || isError} createOrder={createOrder.mutate} />
 
         </>
     )

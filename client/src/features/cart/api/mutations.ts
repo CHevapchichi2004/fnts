@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { cartApi } from "./api"
 import { SizeEnum } from "../../../shared/models/types/sizeEnum"
-import { toast } from "react-toastify"
 import { useToast } from "../../../shared/toast/useToast"
-import { error } from "console"
+import { ICreatedOrder } from "../../../shared/models/types/order"
+
 
 const useToastik = useToast()
 
@@ -62,4 +62,19 @@ export const useCartClean = () => {
     })
 }
 
+
+export const createOrderMutation = () => {
+    const client = useQueryClient()
+    const toastik = useToast()
+    return useMutation<ICreatedOrder>({
+        mutationFn: () => cartApi.createOrderFromCart(),
+        onError: (e) => {
+            toastik.showError(e.message)
+        },
+        onSuccess: (data) => {
+            client.invalidateQueries({ queryKey: ['client'] })
+            window.location.replace(data.payment.confirmation.confirmation_url)
+        }
+    })
+}
 

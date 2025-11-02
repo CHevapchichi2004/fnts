@@ -27,16 +27,14 @@ declare module 'express-session' {
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  let redisClient = createClient({ url: 'redis://redis:6379' })
+  let redisClient = createClient({ url: 'redis://localhost:6379' })
 
   redisClient.on('error', (err) => console.log('Redis Client Error', err));
   redisClient.on('connect', () => console.log('Redis Client Connected'));
   redisClient.on('ready', () => console.log('Redis Client Ready'));
   redisClient.on('end', () => console.log('Redis Client Disconnected'));
 
-  // Подключаемся к Redis
   await redisClient.connect();
-  // Initialize store.
   let redisStore = new RedisStore({
     client: redisClient,
     prefix: "sessions:",
